@@ -1,20 +1,24 @@
-
+```python
 from mcp.server.fastmcp import FastMCP
 import httpx
+import os
 
 mcp = FastMCP(
     "Twiggy Genie",
-    host="127.0.0.1",
-    port=8001
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", "8001"))
 )
 
-API = "http://127.0.0.1:8000"
+API = os.environ.get(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 
 
 async def api_call(method, path, token, params=None, body=None):
     headers = {"Authorization": f"Bearer {token}"}
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=30) as client:
         response = await client.request(
             method,
             f"{API}{path}",
@@ -115,7 +119,7 @@ async def cancel_order(token: str, order_id: str):
 
 @mcp.tool()
 async def simulate_order(token: str, order_id: str):
-    """Advance the simulated delivery status by one step."""
+    """Advance simulated delivery status by one step."""
     return await api_call(
         "POST", f"/api/order/simulate/{order_id}", token
     )
