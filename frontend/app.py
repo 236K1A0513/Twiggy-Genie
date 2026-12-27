@@ -2,6 +2,7 @@ import asyncio
 import json
 import re
 import streamlit as st
+import os
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
@@ -9,7 +10,10 @@ from mcp.client.streamable_http import streamablehttp_client
 # TWIGGY GENIE - COMPLETE FRONTEND
 # =====================================================
 
-MCP_URL = "http://127.0.0.1:8001/mcp/"
+MCP_URL = os.environ.get(
+    "MCP_URL",
+    "http://127.0.0.1:8001/mcp/"
+)
 
 st.set_page_config(
     page_title="Twiggy Genie",
